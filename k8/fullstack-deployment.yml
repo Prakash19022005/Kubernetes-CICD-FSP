@@ -73,7 +73,7 @@ spec:
         - name: backend
           image: 2300031820/health-backend:latest  # <-- change this
           ports:
-            - containerPort: 2000
+            - containerPort: 8080
 ---
 apiVersion: v1
 kind: Service
@@ -85,8 +85,8 @@ spec:
     app: backend
   ports:
     - protocol: TCP
-      port: 2000
-      targetPort: 2000
+      port: 8080
+      targetPort: 8080
       nodePort: 31463       # Optional fixed NodePort (range 30000–32767)
   type: NodePort
 ---

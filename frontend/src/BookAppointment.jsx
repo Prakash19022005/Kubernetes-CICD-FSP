@@ -42,7 +42,7 @@ class BookAppointment extends Component {
   }
 
   fetchDoctors = () => {
-    Apicall("GET", "http://localhost:8057/doctors/list", "", (res) => {
+    Apicall("GET", `${API_URL}/doctors/list`, "", (res) => {
       if (res) {
         try {
           const doctors = JSON.parse(res);
@@ -145,7 +145,7 @@ class BookAppointment extends Component {
 
     this.setState({ loading: true, error: null });
 
-    Apicall("POST", "http://localhost:8057/appointments/create", JSON.stringify(appointmentData), (res) => {
+    Apicall("POST", `${API_URL}/appointments/create`, JSON.stringify(appointmentData), (res) => {
       this.setState({ loading: false });
 
       if (!res) {

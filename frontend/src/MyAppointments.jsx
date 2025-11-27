@@ -23,7 +23,7 @@ class MyAppointments extends Component {
 
   fetchAppointments = () => {
     this.setState({ loading: true, error: null });
-    Apicall("GET", "http://localhost:8057/appointments/list", "", (res) => {
+    Apicall("GET", `${API_URL}/appointments/list`, "", (res) => {
       this.setState({ loading: false });
       if (res) {
         try {
@@ -45,7 +45,7 @@ class MyAppointments extends Component {
   handleDelete = (id) => {
     if (!window.confirm("Are you sure you want to delete this appointment?")) return;
     this.setState({ loading: true, error: null });
-    Apicall("DELETE", `http://localhost:8057/appointments/delete/${id}`, "", (res) => {
+    Apicall("DELETE", `${API_URL}/appointments/delete/${id}`, "", (res) => {
       this.setState({ loading: false });
       if (res) {
         try {
@@ -104,7 +104,7 @@ class MyAppointments extends Component {
       ...editForm,
       appointmentDate: new Date(editForm.appointmentDate).toISOString().split('T')[0]
     };
-    Apicall("PUT", `http://localhost:8057/appointments/update/${editAppointment.id}`, JSON.stringify(updateData), (res) => {
+    Apicall("PUT", `${API_URL}/appointments/update/${editAppointment.id}`, JSON.stringify(updateData), (res) => {
       this.setState({ loading: false });
       if (res) {
         try {

@@ -29,7 +29,7 @@ class Dashboard extends Component {
 
         }
         let data=JSON.stringify({crsid:crs})
-        Apicall("POST","http://localhost:8057/healthuser/getname",data,this.getnameResponse);
+        Apicall("POST",`${API_URL}/healthuser/getname`,data,this.getnameResponse);
 
     }
     getnameResponse(res)

@@ -36,7 +36,7 @@ class AddDoctor extends Component {
 
   fetchDoctors = () => {
     this.setState({ loading: true, error: null });
-    Apicall("GET", "http://localhost:8057/doctors/list", "", (res) => {
+    Apicall("GET", `${API_URL}/doctors/list`, "", (res) => {
       this.setState({ loading: false });
       
       if (!res) {
@@ -133,7 +133,7 @@ class AddDoctor extends Component {
 
     this.setState({ loading: true, error: null });
 
-    fetch("http://localhost:8057/doctors/add", {
+    fetch(`${API_URL}/doctors/add`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -208,7 +208,7 @@ class AddDoctor extends Component {
 
   deleteDoctor = (id) => {
     if (window.confirm("Are you sure you want to delete this doctor?")) {
-      fetch(`http://localhost:8057/doctors/delete/${id}`, {
+      fetch(`${API_URL}/doctors/delete/${id}`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
