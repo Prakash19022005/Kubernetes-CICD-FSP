@@ -27,7 +27,7 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: ./backend
-          file: ./backend/backend.Dockerfile
+          file: ./backend/Backend.Dockerfile
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/health-backend:latest
           platforms: linux/arm64, linux/amd64
@@ -36,7 +36,7 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: ./frontend
-          file: ./frontend/frontend.Dockerfile
+          file: ./frontend/Frontend.Dockerfile
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/health-frontend:latest
           platforms: linux/arm64, linux/amd64
